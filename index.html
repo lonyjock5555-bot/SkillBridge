@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkillBridge AI helps displaced talent showcase skills and discover opportunities.">
+  <title>SkillBridge AI | Unlocking Talent</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="#" class="brand">
+      <span class="brand-icon">S</span>
+      SkillBridge<span class="ai">AI</span>
+    </a>
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#profile">My Skills</a>
+      <a href="#cv">CV Builder</a>
+      <a href="#opportunities">Opportunities</a>
+    </nav>
+    <a href="#profile" class="header-btn">Get Started</a>
+  </header>
+
+  <main>
+    <section class="hero" id="dashboard">
+      <div class="hero-content">
+        <span class="eyebrow">YOUR TALENT. YOUR FUTURE.</span>
+        <h1>Your skills deserve<br>to be <span>seen.</span></h1>
+        <p>
+          A bridge between displaced talent and new opportunities.
+          Build your professional profile, create your CV and connect
+          with opportunities that match your skills.
+        </p>
+        <div class="hero-actions">
+          <a href="#profile" class="primary-btn">Build My Profile →</a>
+          <a href="#opportunities" class="secondary-btn">Explore Opportunities</a>
+        </div>
+        <div class="hero-note">Designed for talent everywhere.</div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-card">
+          <div class="visual-top">
+            <span>YOUR SKILLS MATTER</span>
+            <span class="online-dot"></span>
+          </div>
+          <div class="avatar">✦</div>
+          <h3>Talent without borders</h3>
+          <p>Experience, skills and potential create possibilities.</p>
+          <div class="skill-pills">
+            <span>Creativity</span>
+            <span>Technology</span>
+            <span>Leadership</span>
+          </div>
+          <div class="visual-footer">✦ Discover your next opportunity</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><strong>01</strong><span>Showcase your skills</span></div>
+      <div><strong>02</strong><span>Create your CV</span></div>
+      <div><strong>03</strong><span>Find opportunities</span></div>
+      <div><strong>04</strong><span>Connect with mentors</span></div>
+    </section>
+
+    <section class="section" id="profile">
+      <div class="section-heading">
+        <span class="eyebrow">YOUR PROFESSIONAL IDENTITY</span>
+        <h2>Build your <span>Skills Passport</span></h2>
+        <p>Tell your story. Your experience and abilities matter.</p>
+      </div>
+
+      <div class="profile-layout">
+        <form id="profileForm" class="panel">
+          <h3>Create your profile</h3>
+          <label for="fullName">Full name</label>
+          <input id="fullName" type="text" placeholder="Enter your name" required>
+
+          <label for="location">Current location</label>
+          <input id="location" type="text" placeholder="e.g. Kakuma, Kenya">
+
+          <label for="education">Education and qualifications</label>
+          <textarea id="education" placeholder="Describe your education and certificates"></textarea>
+
+          <label for="experience">Work experience</label>
+          <textarea id="experience" placeholder="Describe your work or volunteer experience"></textarea>
+
+          <label for="skills">Your skills</label>
+          <input id="skills" type="text" placeholder="e.g. Animation, marketing, coding">
+
+          <label for="portfolio">Portfolio link (optional)</label>
+          <input id="portfolio" type="url" placeholder="https://example.com">
+
+          <button class="primary-btn full-btn" type="submit">Save My Skills Passport</button>
+          <p id="profileMessage" class="message" aria-live="polite"></p>
+        </form>
+
+        <div class="panel passport">
+          <span class="passport-label">SKILLS PASSPORT</span>
+          <div class="passport-symbol">✦</div>
+          <h3 id="previewName">Your Name</h3>
+          <p id="previewLocation">Your location</p>
+          <div class="passport-line"></div>
+          <h4>Education</h4>
+          <p id="previewEducation">Your qualifications will appear here.</p>
+          <h4>Experience</h4>
+          <p id="previewExperience">Your experience will appear here.</p>
+          <h4>Skills</h4>
+          <div id="previewSkills" class="skill-pills">
+            <span>Add your skills</span>
+          </div>
+          <p class="passport-note">Your skills are valuable. Keep learning and growing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cv-section" id="cv">
+      <div class="section-heading">
+        <span class="eyebrow">YOUR NEXT CAREER STEP</span>
+        <h2>Create a professional <span>CV</span></h2>
+        <p>Use your saved profile to generate a CV draft.</p>
+      </div>
+
+      <div class="cv-box panel">
+        <div>
+          <div class="cv-icon">▤</div>
+          <h3>AI-assisted CV Builder</h3>
+          <p>
+            Turn your skills, education and experience into a
+            structured professional CV. Review it before sharing.
+          </p>
+          <button id="generateCV" class="primary-btn">Generate My CV →</button>
+          <p id="cvMessage" class="message" aria-live="polite"></p>
+        </div>
+        <div id="cvPreview" class="cv-preview">
+          <span class="eyebrow">CV PREVIEW</span>
+          <h3>Your professional CV</h3>
+          <p>Your generated CV will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="opportunities">
+      <div class="section-heading">
+        <span class="eyebrow">GROW YOUR FUTURE</span>
+        <h2>Explore <span>Opportunities</span></h2>
+        <p>Discover examples of opportunities you can search for.</p>
+      </div>
+
+      <div class="filter-row">
+        <input type="search" id="opportunitySearch" placeholder="Search opportunities...">
+        <select id="categoryFilter">
+          <option value="all">All categories</option>
+          <option value="jobs">Jobs</option>
+          <option value="training">Training</option>
+          <option value="scholarships">Scholarships</option>
+          <option value="internships">Internships</option>
+        </select>
+      </div>
+
+      <div class="opportunity-grid" id="opportunityList">
+        <article class="opportunity-card" data-category="jobs">
+          <span class="tag">JOBS</span>
+          <h3>Digital Marketing Assistant</h3>
+          <p>Build your marketing experience and help organizations grow online.</p>
+          <span class="opportunity-type">Example opportunity</span>
+        </article>
+
+        <article class="opportunity-card" data-category="training">
+          <span class="tag">TRAINING</span>
+          <h3>Technology Skills Training</h3>
+          <p>Develop digital skills, coding knowledge and practical experience.</p>
+          <span class="opportunity-type">Example opportunity</span>
+        </article>
+
+        <article class="opportunity-card" data-category="scholarships">
+          <span class="tag">SCHOLARSHIPS</span>
+          <h3>Higher Education Support</h3>
+          <p>Explore possible education funding and scholarship pathways.</p>
+          <span class="opportunity-type">Example opportunity</span>
+        </article>
+
+        <article class="opportunity-card" data-category="internships">
+          <span class="tag">INTERNSHIPS</span>
+          <h3>Creative Media Internship</h3>
+          <p>Build a portfolio and gain practical experience in creative media.</p>
+          <span class="opportunity-type">Example opportunity</span>
+        </article>
+      </div>
+      <p class="disclaimer">
+        These are demonstration listings, not verified or active vacancies.
+        Always check an organization's official website before applying.
+      </p>
+    </section>
+
+    <section class="section mentor-section" id="mentors">
+      <div class="mentor-content">
+        <span class="eyebrow">GROW TOGETHER</span>
+        <h2>One connection can<br>open a new <span>door.</span></h2>
+        <p>
+          Professional networks help people share knowledge,
+          find guidance and discover new possibilities.
+        </p>
+        <a href="mailto:hello@example.com?subject=SkillBridge%20Mentorship%20Interest"
+           class="primary-btn">Ask About Mentorship →</a>
+        <p class="disclaimer">Demo contact link. Replace it with a real mentorship contact before launch.</p>
+      </div>
+      <div class="mentor-art">✦</div>
+    </section>
+
+    <section class="section impact">
+      <span class="eyebrow">OUR BELIEF</span>
+      <h2>Displacement does not erase <span>potential.</span></h2>
+      <p>
+        Every person has skills, experience and dreams.
+        SkillBridge AI aims to help make those talents visible.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#" class="brand">
+      <span class="brand-icon">S</span>
+      SkillBridge<span class="ai">AI</span>
+    </a>
+    <p>Unlocking displaced talent through technology.</p>
+    <span>© 2026 SkillBridge AI · Hackathon Prototype</span>
+  </footer>
+
+</body>
+</html>
